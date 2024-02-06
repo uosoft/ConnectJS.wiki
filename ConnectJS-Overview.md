@@ -15,57 +15,57 @@ id="intext"のテキストボックスに入力された文字をid="outtext"の
 まず、id="intext"のテキストボックスの入力したものを出力するモジュールとid="outtext"のdivタグへ表示するモジュールを用意します。
 
 ```
-	// <inout type="text">タグに入力したものを出力するモジュール
-	class inputText extends ConnectModule {
-		// セットアップ
-		setup() {
-			// ポート text を追加 (ポート名, IN許可, OUT許可)
-			this.addPort("text");  
-			// IDが"intext"のテキストボックスの入力時にテキストボックスの値をポート"text"に入れる
-			this.elm = document.getElementById("intext");
-			var self = this;
-			this.elm.addEventListener('input', function() {
-				self.port.text = self.elm.value;
-			});
-		}
-		
+// <inout type="text">タグに入力したものを出力するモジュール
+class inputText extends ConnectModule {
+	// セットアップ
+	setup() {
+		// ポート text を追加 (ポート名, IN許可, OUT許可)
+		this.addPort("text");  
+		// IDが"intext"のテキストボックスの入力時にテキストボックスの値をポート"text"に入れる
+		this.elm = document.getElementById("intext");
+		var self = this;
+		this.elm.addEventListener('input', function() {
+			self.port.text = self.elm.value;
+		});
 	}
+	
+}
 ```
 
 ```
-	// <div id="outtext">タグへ表示するモジュール
-	class outputText extends ConnectModule {
-		// セットアップ
-		setup() {
-			this.elm = document.getElementById("outtext");
-			//ポート text を追加 (ポート名, IN許可, OUT許可)
-			this.addPort("text");  
-		}
-		// ポート text に値がセットされたときに動作する setter
-		set_text(value) {
-			セットされた値を<div id="outtext">タグに表示する
-			this.elm.innerText = value;
-		}
+// <div id="outtext">タグへ表示するモジュール
+class outputText extends ConnectModule {
+	// セットアップ
+	setup() {
+		this.elm = document.getElementById("outtext");
+		//ポート text を追加 (ポート名, IN許可, OUT許可)
+		this.addPort("text");  
 	}
+	// ポート text に値がセットされたときに動作する setter
+	set_text(value) {
+		セットされた値を<div id="outtext">タグに表示する
+		this.elm.innerText = value;
+	}
+}
 ```
 
 コネクトマネージャと用意したモジュールのオブジェクトを作成します。
 
 ```
-	// コネクトマネージャ
-	var cm = new ConnectManager();
-	// <inout type="text">タグに入力したものを出力するモジュール
-	var intext = new inputText();
-	// <div id="outtext">タグへ表示するモジュール
-	var outtext = new outputText();
+// コネクトマネージャ
+var cm = new ConnectManager();
+// <inout type="text">タグに入力したものを出力するモジュール
+var intext = new inputText();
+// <div id="outtext">タグへ表示するモジュール
+var outtext = new outputText();
 ```
 
 モジュールのポート同士を接続します。
 
 ```
-	// モジュールのポートを接続する
-	// (モジュール1, モジュール1のポート, モジュール2, モジュール2のポート)
-	cm.connect(intext, "text", outtext, "text");
+// モジュールのポートを接続する
+// (モジュール1, モジュール1のポート, モジュール2, モジュール2のポート)
+cm.connect(intext, "text", outtext, "text");
 ```
 
 これで完成です。
