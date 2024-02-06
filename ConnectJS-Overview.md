@@ -38,12 +38,12 @@ class outputText extends ConnectModule {
 	// セットアップ
 	setup() {
 		this.elm = document.getElementById("outtext");
-		//ポート text を追加 (ポート名, IN許可, OUT許可)
+		// ポート text を追加 (ポート名, IN許可, OUT許可)
 		this.addPort("text");  
 	}
 	// ポート text に値がセットされたときに動作する setter
 	set_text(value) {
-		セットされた値を<div id="outtext">タグに表示する
+		// セットされた値を<div id="outtext">タグに表示する
 		this.elm.innerText = value;
 	}
 }
