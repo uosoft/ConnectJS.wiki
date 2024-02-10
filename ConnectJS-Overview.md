@@ -13,6 +13,7 @@
 id="intext"のテキストボックスに入力された文字をid="outtext"のdivタグに表示する例です。
 
 まず、id="intext"のテキストボックスの入力したものを出力するモジュールとid="outtext"のdivタグへ表示するモジュールを用意します。
+モジュールはConnectModuleクラスを継承します
 
 ```
 // <inout type="text">タグに入力したものを出力するモジュール
